@@ -28,14 +28,16 @@ export async function fetchBooks({
 
   const total = allBooks.length;
 
-  const paginated = allBooks.slice((serverPage - 1) * limit, serverPage * limit);
+  const paginated = allBooks.slice(
+    (serverPage - 1) * limit,
+    serverPage * limit
+  );
 
   return {
     books: paginated,
     total
   };
 }
-
 
 export const createBook = (book) => api.post("/books", book);
 export const updateBook = (id, book) => api.put(`/books/${id}`, book);
